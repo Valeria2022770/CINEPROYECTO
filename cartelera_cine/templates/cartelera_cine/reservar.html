@@ -1,0 +1,133 @@
+{% extends "cartelera_cine/base.html" %}
+
+{% block content %}
+<h2 class="section-title">Reservar asientos</h2>
+<p class="section-subtitle">
+    Función de <strong>{{ funcion.pelicula.titulo }}</strong> – 
+    {{ funcion.fecha }} a las {{ funcion.hora_inicio }} – Sala {{ funcion.sala.nombre }}
+</p>
+
+{% if error %}
+    <div style="background:#7f1d1d;color:#fee2e2;padding:8px 10px;
+                border-radius:8px;margin-bottom:12px;font-size:13px;">
+        {{ error }}
+    </div>
+{% endif %}
+
+<div class="card">
+    <h3 style="margin-top:0;margin-bottom:10px;">Selecciona tus asientos</h3>
+    <p style="font-size:12px;color:#9ca3af;margin-bottom:8px;">
+        Haz clic en los asientos disponibles (verde). Los rojos ya están ocupados.
+    </p>
+
+    <!-- Campo oculto donde guardamos A1,A2,B3,... -->
+    <form method="POST" id="form-reserva">
+        {% csrf_token %}
+        <input type="hidden" name="asientos" id="asientos-input">
+
+        <div style="display:inline-block;padding:10px;background:#020617;
+                    border-radius:10px;">
+            {% for fila in asientos_matriz %}
+                <div style="display:flex;align-items:center;margin-bottom:4px;">
+                    <div style="width:20px;font-size:12px;color:#9ca3af;">
+                        {{ fila.fila }}
+                    </div>
+                    {% for asiento in fila.asientos %}
+                        {% if asiento in ocupados %}
+                            <!-- Asiento ocupado -->
+                            <button type="button"
+                                    class="seat seat-ocupado"
+                                    data-codigo="{{ asiento }}"
+                                    disabled>
+                                {{ asiento|slice:"1:" }}
+                            </button>
+                        {% else %}
+                            <!-- Asiento disponible -->
+                            <button type="button"
+                                    class="seat"
+                                    data-codigo="{{ asiento }}">
+                                {{ asiento|slice:"1:" }}
+                            </button>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div style="margin-top:16px;font-size:13px;color:#e5e7eb;">
+            <p>
+                Boletos seleccionados:
+                <span id="contador">0</span> x ${{ funcion.precio }} =
+                <strong id="total">$0.00</strong>
+            </p>
+
+            <label for="metodo_pago">Método de pago:</label>
+            <select name="metodo_pago" id="metodo_pago"
+                    style="margin-left:8px;border-radius:6px;padding:4px 6px;">
+                <option value="tarjeta">Tarjeta</option>
+                <option value="efectivo">Efectivo</option>
+                <option value="paypal">PayPal</option>
+            </select>
+        </div>
+
+        <button type="submit"
+                style="margin-top:14px;padding:8px 16px;border-radius:999px;
+                       border:none;background:#f97316;color:white;font-size:14px;
+                       cursor:pointer;">
+            Confirmar reserva
+        </button>
+    </form>
+</div>
+
+<style>
+    .seat {
+        border: none;
+        margin: 2px;
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        font-size: 11px;
+        cursor: pointer;
+        background: #16a34a;
+        color: white;
+    }
+
+    .seat-ocupado {
+        background: #b91c1c !important;
+        cursor: not-allowed;
+    }
+
+    .seat-seleccionado {
+        background: #f97316 !important;
+    }
+</style>
+
+<script>
+    const seats = document.querySelectorAll('.seat:not(.seat-ocupado)');
+    const inputAsientos = document.getElementById('asientos-input');
+    const contador = document.getElementById('contador');
+    const totalSpan = document.getElementById('total');
+    const precio = {{ funcion.precio|floatformat:2 }};
+
+    let seleccionados = [];
+
+    seats.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const codigo = btn.dataset.codigo;
+
+            if (seleccionados.includes(codigo)) {
+                seleccionados = seleccionados.filter(a => a !== codigo);
+                btn.classList.remove('seat-seleccionado');
+            } else {
+                seleccionados.push(codigo);
+                btn.classList.add('seat-seleccionado');
+            }
+
+            inputAsientos.value = seleccionados.join(',');
+            contador.textContent = seleccionados.length;
+            const total = seleccionados.length * precio;
+            totalSpan.textContent = '$' + total.toFixed(2);
+        });
+    });
+</script>
+{% endblock %}

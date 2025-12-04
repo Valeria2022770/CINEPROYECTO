@@ -1,0 +1,112 @@
+{% extends "cartelera_cine/base.html" %}
+
+{% block title %}Editar reserva{% endblock %}
+
+{% block content %}
+<h2>Modificar asientos de la reserva #{{ reserva.id }}</h2>
+<p>
+    Película: <strong>{{ funcion.pelicula.titulo }}</strong><br>
+    Sala: <strong>{{ funcion.sala }}</strong><br>
+    Fecha: <strong>{{ funcion.fecha }}</strong> – Hora: <strong>{{ funcion.hora_inicio }}</strong>
+</p>
+
+{% if error %}
+    <div style="color: #f87171; margin-bottom: 10px;">{{ error }}</div>
+{% endif %}
+
+<form method="post" id="form-editar-reserva">
+    {% csrf_token %}
+
+    <h3>Selecciona tus asientos</h3>
+    <p style="font-size: 13px; color:#cbd5f5;">
+        Los asientos marcados en rojo están ocupados por otras reservas.
+    </p>
+
+    <div class="asientos-container">
+        {% for fila in asientos_matriz %}
+            <div class="fila-asientos">
+                <span class="label-fila">{{ fila.fila }}</span>
+                {% for asiento in fila.asientos %}
+                    {% if asiento in ocupados %}
+                        <button type="button"
+                                class="asiento ocupado"
+                                disabled>
+                            {{ asiento }}
+                        </button>
+                    {% else %}
+                        <button type="button"
+                                class="asiento {% if asiento in asientos_actuales %}seleccionado{% endif %}"
+                                data-codigo="{{ asiento }}">
+                            {{ asiento }}
+                        </button>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- aquí se guardan los códigos de asientos al enviar -->
+    <input type="hidden" name="asientos" id="asientos-input"
+           value="{{ reserva.asientos }}">
+
+    <div style="margin-top: 20px;">
+        <button type="submit" class="btn-primario">
+            Guardar cambios y continuar a combos
+        </button>
+    </div>
+</form>
+
+<script>
+// --- JS muy simple para marcar/desmarcar asientos ---
+const botones = document.querySelectorAll(".asiento:not(.ocupado)");
+const inputAsientos = document.getElementById("asientos-input");
+
+function actualizarInput() {
+    const seleccionados = [];
+    document
+      .querySelectorAll(".asiento.seleccionado")
+      .forEach(btn => seleccionados.push(btn.dataset.codigo));
+    inputAsientos.value = seleccionados.join(",");
+}
+
+botones.forEach(btn => {
+    btn.addEventListener("click", () => {
+        btn.classList.toggle("seleccionado");
+        actualizarInput();
+    });
+});
+</script>
+
+<style>
+/* puedes ajustar estos estilos a tu gusto */
+.asientos-container {
+    margin-top: 15px;
+}
+.fila-asientos {
+    margin-bottom: 6px;
+}
+.label-fila {
+    display: inline-block;
+    width: 20px;
+    font-weight: bold;
+}
+.asiento {
+    margin: 2px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 11px;
+}
+.asiento.seleccionado {
+    background-color: #f97316;
+    color: white;
+}
+.asiento.ocupado {
+    background-color: #4b5563;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+</style>
+
+{% endblock %}

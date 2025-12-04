@@ -1,0 +1,61 @@
+{% extends "cartelera_cine/base.html" %}
+
+{% block title %}Crear cuenta nueva{% endblock %}
+
+{% block content %}
+<div style="max-width:520px;margin:40px auto;background:#020617;
+            padding:32px 40px;border-radius:24px;box-shadow:0 25px 60px rgba(0,0,0,0.6);">
+    <h1 style="margin-top:0;font-size:32px;">Crear cuenta nueva</h1>
+    <p style="color:#9ca3af;margin-bottom:24px;">
+        Regístrate para poder reservar funciones y ver tu historial.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Usuario -->
+        <label style="display:block;margin-bottom:6px;">Usuario:</label>
+        {{ form.username }}
+
+        <!-- Correo -->
+        <label style="display:block;margin-top:16px;margin-bottom:6px;">
+            Correo electrónico:
+        </label>
+        {{ form.email }}
+
+        <!-- Contraseña -->
+        <label style="display:block;margin-top:16px;margin-bottom:6px;">
+            Contraseña:
+        </label>
+        {{ form.password1 }}
+
+        <!-- Confirmación -->
+        <label style="display:block;margin-top:16px;margin-bottom:6px;">
+            Confirma la contraseña:
+        </label>
+        {{ form.password2 }}
+
+        <!-- Errores del formulario -->
+        {% if form.errors %}
+            <div style="margin-top:16px;color:#f97316;font-size:13px;">
+                Por favor revisa los datos ingresados.
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        <button type="submit"
+                style="margin-top:24px;width:100%;padding:12px 0;border:none;
+                       border-radius:999px;background:#f97316;color:white;
+                       font-size:18px;cursor:pointer;">
+            Crear cuenta
+        </button>
+    </form>
+
+    <p style="margin-top:18px;text-align:center;color:#9ca3af;font-size:14px;">
+        ¿Ya tienes una cuenta?
+        <a href="{% url 'login' %}" style="color:#f97316;text-decoration:none;">
+            Inicia sesión aquí
+        </a>
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "cartelera_cine/base.html" %}
+
+{% block title %}Cartelera de Cine{% endblock %}
+
+{% block content %}
+
+<section>
+    <h2 class="section-title">📌 Cartelera actual</h2>
+    <p class="section-subtitle">
+        Películas disponibles en el cine. Los datos vienen de la tabla <strong>Pelicula</strong>.
+    </p>
+
+    {% if peliculas %}
+        <div class="grid-peliculas">
+            {% for peli in peliculas %}
+                <article class="card-pelicula">
+                    {% if peli.poster_url %}
+                        <img src="{{ peli.poster_url }}" alt="{{ peli.titulo }}" class="poster">
+                    {% else %}
+                        <div class="poster default-poster">
+                            Sin imagen
+                        </div>
+                    {% endif %}
+
+                    <h3 class="movie-title">{{ peli.titulo }}</h3>
+
+                    <p class="movie-meta">
+                        <strong>Género:</strong> {{ peli.genero }} ·
+                        <strong>Duración:</strong> {{ peli.duracion_min }} min ·
+                        <strong>Clasificación:</strong> {{ peli.clasificacion }}
+                    </p>
+
+                    <p class="movie-sinopsis">
+                        {{ peli.sinopsis|default:"Sin sinopsis."|truncatewords:25 }}
+                    </p>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="alerta">
+            No hay películas registradas todavía. Ve al panel de
+            <a href="/admin/">administración</a> y agrega algunas en <strong>Pelicula</strong>.
+        </p>
+    {% endif %}
+</section>
+
+<section>
+    <h2 class="section-title">🕒 Funciones y horarios</h2>
+    <p class="section-subtitle">
+        Próximas funciones (tabla <strong>Funcion</strong>). Desde aquí puedes reservar.
+    </p>
+
+    {% if funciones %}
+        <div class="lista-funciones">
+            {% for funcion in funciones %}
+                <article class="card-funcion">
+                    {% if funcion.pelicula.poster_url %}
+                        <img src="{{ funcion.pelicula.poster_url }}"
+                             alt="{{ funcion.pelicula.titulo }}"
+                             class="poster-mini">
+                    {% endif %}
+
+                    <div>
+                        <h3 class="movie-title">{{ funcion.pelicula.titulo }}</h3>
+                        <p class="movie-meta">
+                            <strong>Sala:</strong> {{ funcion.sala.nombre }} ({{ funcion.sala.formato }})<br>
+                            <strong>Fecha:</strong> {{ funcion.fecha }}<br>
+                            <strong>Hora:</strong> {{ funcion.hora_inicio }}<br>
+                            <strong>Precio:</strong> ${{ funcion.precio }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <a href="{% url 'reservar_funcion' funcion.id %}" class="btn-primario">
+                            🎟 Reservar
+                        </a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alerta">
+            No hay funciones registradas todavía.
+        </div>
+    {% endif %}
+</section>
+
+{% endblock %}

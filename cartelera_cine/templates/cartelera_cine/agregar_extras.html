@@ -1,0 +1,74 @@
+{% extends "cartelera_cine/base.html" %}
+
+{% block content %}
+<h2 class="section-title">Agregar combos y snacks</h2>
+<p class="section-subtitle">
+    Reserva #{{ reserva.id }} – {{ reserva.funcion.pelicula.titulo }}
+    ({{ reserva.funcion.fecha }} {{ reserva.funcion.hora_inicio }})
+</p>
+
+<div class="card">
+    <h3 style="margin-top:0;">Boletos reservados</h3>
+    <p style="font-size: 13px; color:#e5e7eb;">
+        Asientos: <strong>{{ reserva.asientos }}</strong><br>
+        Tipo de cliente: <strong>{{ reserva.tipo_cliente }}</strong><br>
+        Total boletos (con descuento): <strong>${{ reserva.total_pagado }}</strong>
+    </p>
+</div>
+
+<br>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="card">
+        <h3 style="margin-top:0;">Combos disponibles</h3>
+
+        {% if combos %}
+            <table style="width:100%; font-size:13px; border-collapse:collapse;">
+                <thead>
+                    <tr style="background:#020617;">
+                        <th style="padding:6px 8px; text-align:left;">Combo</th>
+                        <th style="padding:6px 8px; text-align:left;">Descripción</th>
+                        <th style="padding:6px 8px; text-align:left;">Precio</th>
+                        <th style="padding:6px 8px; text-align:left;">Cantidad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for combo in combos %}
+                        <tr>
+                            <td style="padding:6px 8px;">{{ combo.nombre }}</td>
+                            <td style="padding:6px 8px; color:#9ca3af;">
+                                {{ combo.descripcion }}
+                            </td>
+                            <td style="padding:6px 8px;">${{ combo.precio }}</td>
+                            <td style="padding:6px 8px;">
+                                <input type="number"
+                                       name="combo_{{ combo.id }}"
+                                       min="0"
+                                       value="0"
+                                       style="width:60px; border-radius:6px; padding:2px 4px;">
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p style="font-size:13px; color:#9ca3af;">
+                No hay combos registrados todavía.
+            </p>
+        {% endif %}
+    </div>
+
+    <br>
+
+    <div style="text-align:right;">
+        <button type="submit"
+                style="padding:8px 16px; border-radius:999px; border:none;
+                       background:#f97316; color:white; font-size:14px; cursor:pointer;">
+            Continuar al resumen
+        </button>
+    </div>
+</form>
+
+{% endblock %}

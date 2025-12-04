@@ -1,0 +1,81 @@
+{% extends "cartelera_cine/base.html" %}
+
+{% block title %}Iniciar sesión · Cartelera de Cine{% endblock %}
+
+{% block content %}
+
+<div style="max-width: 900px; margin: 50px auto 40px; color: #e5e7eb;">
+    <h1 style="font-size: 40px; margin-bottom: 30px;">Iniciar sesión</h1>
+
+    <p style="font-size: 20px; margin-bottom: 40px;">
+        Ingresa tu usuario y contraseña para continuar
+    </p>
+
+    <form method="POST" action="{% url 'login' %}" style="font-size: 20px;">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div style="
+                margin-bottom: 16px;
+                padding: 10px 14px;
+                border-radius: 8px;
+                background:#7f1d1d;
+                color:#fee2e2;
+            ">
+                {% for error in form.non_field_errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <label for="{{ form.username.id_for_label }}" style="margin-right: 10px;">
+            Usuario:
+        </label>
+        {{ form.username }}
+
+        <span style="display:inline-block; width: 40px;"></span>
+
+        <label for="{{ form.password.id_for_label }}" style="margin-right: 10px;">
+            Contraseña:
+        </label>
+        {{ form.password }}
+
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <button type="submit"
+                style="
+                    margin-left: 20px;
+                    padding: 6px 18px;
+                    border-radius: 999px;
+                    border: none;
+                    background: #f97316;
+                    color: white;
+                    font-size: 18px;
+                    cursor: pointer;
+                ">
+            Entrar
+        </button>
+    </form>
+
+    <p style="margin-top: 40px; font-size: 24px;">
+        ¿No tienes cuenta?
+        <a href="{% url 'register' %}" style="color:#e5e7eb; text-decoration:underline;">
+            Crear una nueva cuenta
+        </a>
+    </p>
+
+    <p style="margin-top: 10px; font-size: 18px;">
+        ¿Olvidaste tu contraseña?
+        <a href="{% url 'password_reset' %}" style="color:#e5e7eb; text-decoration:underline;">
+            Recupérala aquí
+        </a>
+    </p>
+
+    <p style="margin-top: 10px; font-size: 16px; color:#cbd5f5;">
+        Proyecto académico – Django + MariaDB
+    </p>
+</div>
+
+{% endblock %}

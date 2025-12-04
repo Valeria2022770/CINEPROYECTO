@@ -1,0 +1,131 @@
+{% extends "cartelera_cine/base.html" %}
+
+{% block title %}¡Reserva realizada con éxito!{% endblock %}
+
+{% block content %}
+
+<div style="
+    max-width: 720px;
+    margin: 40px auto 60px;
+    background: #020617;
+    border-radius: 18px;
+    padding: 24px 28px 28px;
+    box-shadow: 0 18px 45px rgba(15,23,42,0.85);
+    border: 1px solid rgba(148,163,184,0.25);
+">
+
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+        <span style="
+            display:inline-flex;
+            width:26px; height:26px;
+            border-radius:999px;
+            background:#22c55e;
+            align-items:center;
+            justify-content:center;
+            font-size:18px;">
+            ✅
+        </span>
+        <h2 style="margin:0; font-size:22px;">¡Reserva realizada con éxito!</h2>
+    </div>
+
+    <p style="margin:0 0 18px; color:#9ca3af;">
+        Gracias por tu reserva, <strong>{{ request.user.username }}</strong>.
+    </p>
+
+    <hr style="border-color:#1f2937; margin:14px 0 16px;">
+
+    <div style="font-size:14px; line-height:1.5;">
+        <p><strong>Tipo de cliente:</strong> {{ reserva.tipo_cliente }}</p>
+        <p><strong>Película:</strong> {{ reserva.funcion.pelicula.titulo }}</p>
+        <p><strong>Sala:</strong> {{ reserva.funcion.sala.nombre }}</p>
+        <p><strong>Fecha:</strong> {{ reserva.funcion.fecha }}</p>
+        <p><strong>Hora:</strong> {{ reserva.funcion.hora_inicio }}</p>
+        <p><strong>Asientos:</strong> {{ reserva.asientos }}</p>
+        <p><strong>Cantidad de boletos:</strong> {{ reserva.cantidad_boletos }}</p>
+
+        <hr style="border-color:#1f2937; margin:14px 0 16px;">
+
+        <p><strong>Total boletos (con descuento):</strong> ${{ reserva.total_pagado }}</p>
+        <p><strong>Descuento aplicado boletos:</strong> ${{ reserva.descuento_aplicado }}</p>
+
+        <p><strong>Total en combos/snacks:</strong> ${{ total_extras }}</p>
+        {% if extras %}
+            <ul style="margin-top:4px; margin-bottom:10px;">
+                {% for e in extras %}
+                    <li>
+                        {{ e.cantidad }} × {{ e.combo.nombre }} ( ${{ e.combo.precio }} c/u ) =
+                        ${{ e.subtotal }}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <hr style="border-color:#1f2937; margin:14px 0 16px;">
+
+        <p style="font-size:15px;">
+            <strong>Total a pagar:</strong>
+            <span style="color:#f97316; font-size:18px; margin-left:6px;">
+                ${{ total_final }}
+            </span>
+        </p>
+
+        <p><strong>Método de pago:</strong> {{ reserva.metodo_pago }}</p>
+        <p><strong>Estado:</strong> {{ reserva.estado }}</p>
+        <p><strong>Fecha de reserva:</strong> {{ reserva.fecha_reserva }}</p>
+    </div>
+
+    <!-- BOTONES -->
+    <div style="margin-top: 22px; display:flex; flex-wrap:wrap; gap:12px;">
+
+        <!-- Volver a la cartelera -->
+        <a href="{% url 'home' %}"
+           style="
+               display:inline-flex;
+               align-items:center;
+               justify-content:center;
+               padding:9px 18px;
+               border-radius:999px;
+               background:#f97316;
+               color:white;
+               text-decoration:none;
+               font-size:14px;
+           ">
+            ⟵ Volver a la cartelera
+        </a>
+
+        <!-- Ver mis reservas -->
+        <a href="{% url 'mis_reservas' %}"
+           style="
+               display:inline-flex;
+               align-items:center;
+               justify-content:center;
+               padding:9px 18px;
+               border-radius:999px;
+               background:#1e40af;
+               color:white;
+               text-decoration:none;
+               font-size:14px;
+           ">
+            🎟 Ver mis reservas
+        </a>
+
+        <!-- NUEVO: Modificar mi reserva -->
+        <a href="{% url 'editar_reserva' reserva.id %}" class="btn-primario"
+           style="
+               display:inline-flex;
+               align-items:center;
+               justify-content:center;
+               padding:9px 18px;
+               border-radius:999px;
+               background:#6366f1;
+               color:white;
+               text-decoration:none;
+               font-size:14px;
+           ">
+            ✏️ Modificar mi reserva
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

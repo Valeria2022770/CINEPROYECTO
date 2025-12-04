@@ -1,0 +1,108 @@
+{% extends "cartelera_cine/base.html" %}
+
+{% block content %}
+<h2 class="section-title">Mis reservas</h2>
+<p class="section-subtitle">Historial de reservas realizadas.</p>
+
+{% if reservas %}
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Película</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Sala</th>
+                <th>Tipo cliente</th>
+                <th>Asientos</th>
+                <th>Boletos</th>
+                <th>Total pagado</th>
+                <th>Método de pago</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for r in reservas %}
+            <tr>
+                <td>#{{ r.id }}</td>
+
+                <td>{{ r.funcion.pelicula.titulo }}</td>
+
+                <td>{{ r.funcion.fecha }}</td>
+
+                <td>{{ r.funcion.hora_inicio }}</td>
+
+                <td>{{ r.funcion.sala.nombre }}</td>
+
+                <td>{{ r.get_tipo_cliente_display }}</td>
+
+                <td>{{ r.asientos }}</td>
+
+                <td>{{ r.cantidad_boletos }}</td>
+
+                <td>
+                    ${{ r.total_pagado }}
+                    <br>
+                    <small style="color:#9ca3af;">
+                        Descuento aplicado: ${{ r.descuento_aplicado }}
+                    </small>
+                </td>
+
+                <td>{{ r.metodo_pago|title }}</td>
+
+                <td>
+                    <span class="pill estado-{{ r.estado }}">
+                        {{ r.get_estado_display }}
+                    </span>
+                </td>
+
+                <td>
+                    {% if r.estado == "activa" %}
+                    <a href="{% url 'cancelar_reserva' r.id %}"
+                       class="btn-cancelar"
+                       onclick="return confirm('¿Cancelar esta reserva?');">
+                        Cancelar
+                    </a>
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% else %}
+    <div class="alerta">
+        No tienes reservas registradas todavía.
+    </div>
+{% endif %}
+
+<style>
+    .btn-cancelar {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #b91c1c;
+        color: white;
+        border-radius: 8px;
+        font-size: 12px;
+        text-decoration: none;
+    }
+
+    .btn-cancelar:hover {
+        background: #dc2626;
+    }
+
+    .estado-activa {
+        color: #22c55e;
+    }
+    .estado-cancelada {
+        color: #ef4444;
+    }
+</style>
+
+{% endblock %}
