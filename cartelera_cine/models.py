@@ -5,10 +5,10 @@ from django.contrib.auth.models import User
 class Pelicula(models.Model):
     titulo = models.CharField(max_length=120)
     genero = models.CharField(max_length=50)
-    duracion_min = models.PositiveIntegerField()  # duración en minutos
-    clasificacion = models.CharField(max_length=10)  # p. ej. B, PG-13
+    duracion_min = models.PositiveIntegerField()
+    clasificacion = models.CharField(max_length=10)
     sinopsis = models.TextField(blank=True)
-    poster_url = models.URLField(blank=True)  # opcional: URL del póster
+    poster_url = models.URLField(blank=True) 
 
     def __str__(self):
         return self.titulo
@@ -20,7 +20,7 @@ class Sala(models.Model):
     formato = models.CharField(
         max_length=10,
         default='2D'
-    )  # 2D, 3D, IMAX, etc.
+    )
 
     def __str__(self):
         return self.nombre
@@ -34,7 +34,7 @@ class Funcion(models.Model):
     precio = models.DecimalField(max_digits=8, decimal_places=2)
 
     class Meta:
-        unique_together = ('sala', 'fecha', 'hora_inicio')  # no duplicar función
+        unique_together = ('sala', 'fecha', 'hora_inicio')  
 
     def __str__(self):
         return f'{self.pelicula} - {self.fecha} {self.hora_inicio} - {self.sala}'
@@ -65,24 +65,20 @@ class Reserva(models.Model):
     fecha_reserva = models.DateTimeField(auto_now_add=True)
     estado = models.CharField(max_length=10, choices=ESTADOS, default='activa')
 
-    # Asientos elegidos, ejemplo: "A1,A2,B3"
     asientos = models.CharField(max_length=200, blank=True)
 
-    # Método de pago
     metodo_pago = models.CharField(
         max_length=20,
         choices=METODOS_PAGO,
         default='tarjeta'
     )
 
-    # Tipo de cliente usado en la reserva (por si cambian después)
     tipo_cliente = models.CharField(
         max_length=10,
         choices=TIPOS_CLIENTE,
         default='blue'
     )
 
-    # Descuento aplicado en esta reserva (ej. 0.10 = 10%)
     descuento_aplicado = models.DecimalField(
         max_digits=4,
         decimal_places=2,
@@ -116,8 +112,6 @@ class PerfilCliente(models.Model):
 
     def __str__(self):
         return f"{self.user.username} ({self.tipo_cliente})"
-
-# --- Confitería: palomitas, refrescos, combos ---
 
 
 class ComboSnack(models.Model):

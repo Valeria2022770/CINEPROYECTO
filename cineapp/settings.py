@@ -47,13 +47,13 @@ WSGI_APPLICATION = 'cineapp.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',   # MariaDB usa este backend
-        'NAME': 'cine',                         # BD principal
+        'ENGINE': 'django.db.backends.mysql', 
+        'NAME': 'cine',                        
         'USER': 'cine_user',
         'PASSWORD': 'Sebastian123',
         'HOST': '127.0.0.1',
         'PORT': '3306',
-        # BD que usará Django SOLO para pruebas (se crea y borra automáticamente)
+
         'TEST': {
             'NAME': 'test_cine',
         },

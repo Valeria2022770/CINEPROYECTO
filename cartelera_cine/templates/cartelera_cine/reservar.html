@@ -20,7 +20,6 @@
         Haz clic en los asientos disponibles (verde). Los rojos ya están ocupados.
     </p>
 
-    <!-- Campo oculto donde guardamos A1,A2,B3,... -->
     <form method="POST" id="form-reserva">
         {% csrf_token %}
         <input type="hidden" name="asientos" id="asientos-input">
@@ -34,7 +33,7 @@
                     </div>
                     {% for asiento in fila.asientos %}
                         {% if asiento in ocupados %}
-                            <!-- Asiento ocupado -->
+
                             <button type="button"
                                     class="seat seat-ocupado"
                                     data-codigo="{{ asiento }}"
@@ -42,7 +41,7 @@
                                 {{ asiento|slice:"1:" }}
                             </button>
                         {% else %}
-                            <!-- Asiento disponible -->
+
                             <button type="button"
                                     class="seat"
                                     data-codigo="{{ asiento }}">

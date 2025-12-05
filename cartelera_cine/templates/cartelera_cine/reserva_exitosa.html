@@ -74,10 +74,8 @@
         <p><strong>Fecha de reserva:</strong> {{ reserva.fecha_reserva }}</p>
     </div>
 
-    <!-- BOTONES -->
     <div style="margin-top: 22px; display:flex; flex-wrap:wrap; gap:12px;">
 
-        <!-- Volver a la cartelera -->
         <a href="{% url 'home' %}"
            style="
                display:inline-flex;
@@ -93,7 +91,6 @@
             ⟵ Volver a la cartelera
         </a>
 
-        <!-- Ver mis reservas -->
         <a href="{% url 'mis_reservas' %}"
            style="
                display:inline-flex;
@@ -109,7 +106,6 @@
             🎟 Ver mis reservas
         </a>
 
-        <!-- NUEVO: Modificar mi reserva -->
         <a href="{% url 'editar_reserva' reserva.id %}" class="btn-primario"
            style="
                display:inline-flex;
